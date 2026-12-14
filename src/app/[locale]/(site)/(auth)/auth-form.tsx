@@ -57,6 +57,17 @@ export function AuthForm({ mode, next, initialError }: { mode: Mode; next?: stri
         {pending ? tc("loading") : t("google")}
       </Button>
 
+      <p className="text-xs leading-5 text-muted">
+        {t("agree")}{" "}
+        <Link href="/terms" className="text-brand hover:underline">
+          {t("terms")}
+        </Link>{" "}
+        {t("and")}{" "}
+        <Link href="/privacy" className="text-brand hover:underline">
+          {t("privacy")}
+        </Link>
+      </p>
+
       <p className="text-sm text-muted">
         {mode === "login" ? t("noAccount") : t("haveAccount")}{" "}
         <Link href={mode === "login" ? "/signup" : "/login"} className="font-medium text-brand hover:underline">

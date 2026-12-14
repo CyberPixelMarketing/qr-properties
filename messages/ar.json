@@ -53,7 +53,11 @@
     "loginSubtitle": "ادخل بحساب Google حقك.",
     "signupSubtitle": "سجّل بحساب Google بضغطة وحدة، بدون كلمة مرور.",
     "signupLink": "سجّل مجاناً",
-    "loginLink": "سجّل الدخول"
+    "loginLink": "سجّل الدخول",
+    "agree": "بالمتابعة أنت توافق على",
+    "terms": "شروط الاستخدام",
+    "and": "و",
+    "privacy": "سياسة الخصوصية"
   },
   "profile": {
     "onboardingTitle": "خلّنا نكمل بروفايلك",

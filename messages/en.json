@@ -53,7 +53,11 @@
     "loginSubtitle": "Sign in with your Google account.",
     "signupSubtitle": "Sign up with Google in one tap, no password needed.",
     "signupLink": "Sign up free",
-    "loginLink": "Log in"
+    "loginLink": "Log in",
+    "agree": "By continuing you agree to the",
+    "terms": "Terms of Service",
+    "and": "and",
+    "privacy": "Privacy Policy"
   },
   "profile": {
     "onboardingTitle": "Let's finish your profile",
