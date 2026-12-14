@@ -1,19 +1,7 @@
-import { setRequestLocale } from "next-intl/server";
-import { AuthForm } from "../auth-form";
+import { redirect } from "next/navigation";
 
-export default async function Page({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ locale: string }>;
-  searchParams: Promise<{ next?: string; error?: string }>;
-}) {
+// Accounts are Google-only, so there is no password to recover.
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  setRequestLocale(locale);
-  const { next, error } = await searchParams;
-  return (
-    <div className="px-4 py-10 sm:py-16">
-      <AuthForm mode="reset" next={next} initialError={error ? "generic" : undefined} />
-    </div>
-  );
+  redirect(`/${locale}/login`);
 }
