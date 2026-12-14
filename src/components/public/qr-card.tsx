@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Download, X } from "@/components/icons";
-import { buttonClass } from "@/components/ui";
+import { buttonClass, cn } from "@/components/ui";
 
 /** Figma S80 "QR card" + S80a "QR code sheet". */
 export function QrCard({
@@ -11,11 +11,13 @@ export function QrCard({
   title,
   body,
   advertiserName,
+  className,
 }: {
   slug: string;
   title: string;
   body: string;
   advertiserName: string;
+  className?: string;
 }) {
   const t = useTranslations("public");
   const [open, setOpen] = useState(false);
@@ -28,7 +30,7 @@ export function QrCard({
 
   return (
     <>
-      <section className="flex items-center gap-3.5 rounded-card bg-white p-4 shadow-card">
+      <section className={cn("flex items-center gap-3.5 rounded-card bg-white p-4 shadow-card", className)}>
         <div className="min-w-0 flex-1 space-y-1">
           <h2 className="text-[15px] font-medium leading-[26px] text-ink">{title}</h2>
           <p className="text-[13px] leading-[22px] text-muted">{body}</p>

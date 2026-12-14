@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import { getPublicListings, getPublicProfile } from "@/lib/public-data";
 import { formatAed, listingImageUrl, publicAvatarUrl } from "@/lib/listing-urls";
-import { ContactButtons } from "@/components/public/contact-buttons";
+import { ContactButtons, RequestPrice } from "@/components/public/contact-buttons";
 import { ImageSlider } from "@/components/public/image-slider";
 import { ShareButton } from "@/components/public/share-button";
 import { Tracker } from "@/components/public/tracker";
@@ -146,11 +146,13 @@ export default async function ListingDetailPage({ params }: Params) {
               <span className="max-w-48 truncate">{profile.display_name}</span>
             </Link>
           </div>
-          {item.price_aed != null && (
+          {item.price_aed != null ? (
             <p className="text-[27px] font-bold leading-[38px] text-ink">
               {formatAed(item.price_aed, locale)}
               {item.purpose === "rent" && <span className="text-[17px]"> {t("perYear")}</span>}
             </p>
+          ) : (
+            item.kind !== "building" && <RequestPrice advertiser={advertiser} title={item.title} url={url} />
           )}
           <h1 className="text-[15px] font-medium leading-[26px] text-text">{item.title}</h1>
           {building && (
@@ -203,7 +205,11 @@ export default async function ListingDetailPage({ params }: Params) {
                           .join(" · ")}
                       </p>
                     </div>
-                    {u.price_aed != null && <span className="shrink-0 text-[15px] font-bold text-ink">{formatAed(u.price_aed, locale)}</span>}
+                    {u.price_aed != null ? (
+                      <span className="shrink-0 text-[15px] font-bold text-ink">{formatAed(u.price_aed, locale)}</span>
+                    ) : (
+                      <span className="shrink-0 text-[13px] font-semibold text-brand">{t("requestPrice")}</span>
+                    )}
                   </li>
                 ))}
               </ul>

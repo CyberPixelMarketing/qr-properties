@@ -1,4 +1,4 @@
-# Alfareej (الفريج) — QR Properties
+# FreejHills (فريج هيلز) — QR Properties
 
 A bilingual (Arabic / English) real-estate listing platform for the UAE market.
 Each advertiser gets **one QR code** that opens their public page, where listings are sorted **nearest-first** from the visitor's location.
@@ -21,7 +21,7 @@ Built by DUNE AI.
 | `@supabase/ssr` | Cookie-based Supabase sessions for the App Router and middleware |
 | `next-intl` | Translations, locale routing, RTL/LTR |
 | `zod` | Server-side validation of every form/action |
-| `react-icons` (io5) | Ionicons — the icon set used in the Alfareej Figma design system |
+| `react-icons` (io5) | Ionicons — the icon set used in the Figma design system |
 | `clsx` | Conditional class names |
 | `cheerio` | Parses imported pages (JSON-LD → Open Graph → text) |
 | `@anthropic-ai/sdk` | Turns an imported page into structured listing JSON (tool use) |
@@ -150,4 +150,4 @@ Lighthouse (mobile, local production build): public advertiser page — Performa
 
 ## Design
 
-UI follows the Figma file **Alfareej — App Design v1** (Design System, S10 Home, S15 Property details, S80 Advertiser page, S80b My public page & QR). Tokens live in `src/app/globals.css` (`@theme`): primary `#2A7CBF`, ink `#0E1C2B`, bg `#F5F7FA`, primarySoft `#EAF3FB`, border `#E3E8EE`, muted `#6B7785`, success `#1E9E6A`, WhatsApp `#1FAF54`; cards 16 px radius + soft shadow; buttons 14 px radius. Logo: `public/brand/alfareej-logo.png`.
+UI layout follows the Figma file **Alfareej — App Design v1** (S10 Home, S15 Property details, S80 Advertiser page, S80b My public page & QR); colours come from the **FreejHills** logo. Tokens live in `src/app/globals.css` (`@theme`): primary (burgundy) `#6B2432`, ink (charcoal) `#1C2021`, bg `#F4F3EE`, primarySoft `#F5E9EC`, border `#E4E1D8`, muted `#66645E`, WhatsApp `#1FAF54`; cards 16 px radius + soft shadow; buttons 14 px radius. Logos: `public/brand/freejhills-horizontal.png` (header) and `freejhills-logo.png` (stacked); app icons in `src/app/icon.png`, `apple-icon.png`, `favicon.ico`. Landing photos: `public/hero/` (from the Figma "Assets / Photos" page).

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { LocateFixed, MapPin, SlidersHorizontal, X } from "@/components/icons";
 import { distanceMeters, type LatLng } from "@/lib/maps";
-import { Button, Segmented, cn } from "@/components/ui";
+import { Segmented, cn } from "@/components/ui";
 import { BuildingCard, ListingCard } from "./listing-cards";
 import type { Advertiser, PublicItem } from "./types";
 
@@ -138,27 +138,27 @@ export function PublicListings({
 
   return (
     <section className="space-y-3" aria-label={t("results", { count: total })}>
-      {/* Location explainer shown before the browser prompt */}
+      {/* Compact location explainer (shown before the browser prompt) — listings stay visible right away */}
       {(loc === "prompt" || loc === "locating") && (
-        <div className="flex flex-col gap-3 rounded-card bg-white p-4 shadow-card sm:flex-row sm:items-center">
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sky-soft text-brand">
-            <MapPin className="size-[22px]" aria-hidden />
-          </span>
-          <div className="flex-1">
-            <p className="text-[15px] font-semibold text-ink">{t("locTitle")}</p>
-            <p className="text-[13px] leading-[22px] text-muted">{t("locBody")}</p>
-          </div>
-          <div className="flex gap-2">
-            <Button onClick={locate} disabled={loc === "locating"} className="flex-1 sm:flex-none">
-              <LocateFixed className="size-[18px]" aria-hidden />
-              {loc === "locating" ? t("locating") : t("locAllow")}
-            </Button>
-            {loc === "prompt" && (
-              <Button variant="ghost" onClick={dismiss}>
-                {t("locLater")}
-              </Button>
-            )}
-          </div>
+        <div className="flex items-center gap-2.5 rounded-xl bg-sky-soft px-3 py-2">
+          <MapPin className="size-[18px] shrink-0 text-brand" aria-hidden />
+          <p className="min-w-0 flex-1 text-[12px] leading-[18px] text-text">
+{t("locShort")}
+          </p>
+          <button
+            type="button"
+            onClick={locate}
+            disabled={loc === "locating"}
+            className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-brand px-3 text-[12px] font-semibold text-white disabled:opacity-70"
+          >
+            <LocateFixed className="size-4" aria-hidden />
+            {loc === "locating" ? t("locating") : t("locAllowShort")}
+          </button>
+          {loc === "prompt" && (
+            <button type="button" onClick={dismiss} aria-label={t("locLater")} className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-white">
+              <X className="size-4" aria-hidden />
+            </button>
+          )}
         </div>
       )}
 

@@ -25,7 +25,7 @@ export function TopBar({
             </Link>
           ) : (
             <Link href="/" className="ps-1">
-              <BrandLogo className="h-6 w-auto" priority />
+              <BrandLogo className="h-7 w-auto" priority />
             </Link>
           )}
         </div>

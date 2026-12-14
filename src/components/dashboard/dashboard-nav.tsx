@@ -76,11 +76,11 @@ export function DashboardTabBar() {
     >
       {tab("/dashboard", t("home"), Home)}
       {tab("/dashboard/listings", t("listings"), Building2)}
-      <Link href="/dashboard/listings/new?kind=apartment" className="-mt-5 flex flex-1 flex-col items-center gap-0.5 text-[11px] font-medium text-text">
-        <span className="grid size-[46px] place-items-center rounded-full bg-brand text-white shadow-[0_4px_10px_rgb(41_125_191/0.35)]">
+      <Link href="/dashboard/listings/new" className="-mt-5 flex flex-1 flex-col items-center gap-0.5 text-[11px] font-medium text-text">
+        <span className="grid size-[46px] place-items-center rounded-full bg-brand text-white shadow-[0_4px_10px_rgb(107_36_50/0.35)]">
           <Plus className="size-6" aria-hidden />
         </span>
-        {tl("newApartment")}
+        {tl("addListing")}
       </Link>
       {tab("/dashboard/qr", t("qr"), QrCode)}
       {tab("/dashboard/profile", t("profile"), UserRound)}

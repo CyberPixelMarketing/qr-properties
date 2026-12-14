@@ -71,15 +71,17 @@ export default async function AdvertiserPage({ params }: Params) {
   return (
     <div className="min-h-dvh bg-page">
       <Tracker slug={slug} />
-      <TopBar
-        title={tp("advertiser")}
-        actions={<ShareButton iconOnly url={pageUrl} title={tp("allProperties", { name: profile.display_name })} />}
-      />
+      <TopBar actions={<ShareButton iconOnly url={pageUrl} title={tp("allProperties", { name: profile.display_name })} />} />
       <main className="mx-auto max-w-6xl space-y-3 px-4 py-3">
-        <div className="grid gap-3 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <ProfileCard profile={profile} links={links} advertiser={advertiser} stats={stats} />
-          <QrCard slug={slug} title={tp("qrCardTitle")} body={tp("qrCardBody")} advertiserName={profile.display_name} />
-        </div>
+        <ProfileCard profile={profile} links={links} advertiser={advertiser} stats={stats}>
+          <QrCard
+            slug={slug}
+            title={tp("qrCardTitle")}
+            body={tp("qrCardBody")}
+            advertiserName={profile.display_name}
+            className="bg-page p-3 shadow-none"
+          />
+        </ProfileCard>
         <PublicListings items={items} advertiser={advertiser} qrUrl={`/api/qr/${slug}?size=600`} siteUrl={`${SITE_URL}/${locale}`} />
       </main>
       <footer className="py-8 text-center text-xs text-muted">{t("appName")}</footer>

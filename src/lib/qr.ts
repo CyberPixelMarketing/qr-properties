@@ -7,7 +7,7 @@ export function qrTargetUrl(slug: string) {
   return `${SITE_URL}/a/${slug}?src=qr`;
 }
 
-const COLORS = { dark: "#0B2A5B", light: "#FFFFFF" };
+const COLORS = { dark: "#1C2021", light: "#FFFFFF" };
 
 export function qrSvg(slug: string, margin = 2) {
   return QRCode.toString(qrTargetUrl(slug), { type: "svg", errorCorrectionLevel: "H", margin, color: COLORS });

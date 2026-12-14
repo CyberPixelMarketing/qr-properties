@@ -1,5 +1,5 @@
 /**
- * Icon set: Ionicons (outline), as used in the Alfareej design system.
+ * Icon set: Ionicons (outline), as used in the app design system.
  * Exported under the names the app already uses so call sites stay stable.
  */
 export {
@@ -25,6 +25,7 @@ export {
   IoEyeOffOutline as EyeOff,
   IoDocumentTextOutline as FileImage,
   IoHomeOutline as Home,
+  IoLayersOutline as Layers,
   IoImagesOutline as ImagePlus,
   IoLanguageOutline as Languages,
   IoGridOutline as LayoutDashboard,

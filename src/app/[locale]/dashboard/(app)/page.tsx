@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Building2, Eye, Home, Link2, QrCode, ScanLine } from "@/components/icons";
+import { Building2, Eye, Link2, Plus, QrCode, ScanLine } from "@/components/icons";
 import { Link } from "@/i18n/navigation";
 import { requireUser, publicStorageUrl } from "@/lib/auth";
 import { ProfileCard } from "@/components/public/profile-card";
@@ -146,13 +146,9 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
         <Card>
           <h2 className="mb-3 font-bold text-navy">{ts("quick")}</h2>
           <div className="flex flex-wrap gap-2">
-            <Link href="/dashboard/listings/new?kind=apartment" className={buttonClass("primary")}>
-              <Home className="size-4" aria-hidden />
-              {tl("newApartment")}
-            </Link>
-            <Link href="/dashboard/listings/new?kind=building" className={buttonClass("secondary")}>
-              <Building2 className="size-4" aria-hidden />
-              {tl("newBuilding")}
+            <Link href="/dashboard/listings/new" className={buttonClass("primary")}>
+              <Plus className="size-4" aria-hidden />
+              {tl("addListing")}
             </Link>
             <Link href="/dashboard/import" className={buttonClass("secondary")}>
               <Link2 className="size-4" aria-hidden />

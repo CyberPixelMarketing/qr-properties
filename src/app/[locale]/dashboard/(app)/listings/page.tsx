@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Building, Home, Plus } from "@/components/icons";
+import { Plus } from "@/components/icons";
 import { requireUser } from "@/lib/auth";
 import { SITE_URL } from "@/lib/env";
 import { imagesFor, LISTING_COLUMNS, thumbUrl, type ListingRow as Row } from "@/lib/listings";
@@ -51,13 +51,9 @@ export default async function ListingsPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold text-navy">{t("title")}</h1>
         <div className="flex gap-2">
-          <Link href="/dashboard/listings/new?kind=apartment" className={buttonClass("primary")}>
-            <Home className="size-4" aria-hidden />
-            {t("newApartment")}
-          </Link>
-          <Link href="/dashboard/listings/new?kind=building" className={buttonClass("secondary")}>
-            <Building className="size-4" aria-hidden />
-            {t("newBuilding")}
+          <Link href="/dashboard/listings/new" className={buttonClass("primary")}>
+            <Plus className="size-4" aria-hidden />
+            {t("addListing")}
           </Link>
         </div>
       </div>
@@ -81,9 +77,9 @@ export default async function ListingsPage({
       {list.length === 0 ? (
         <Card className="py-12 text-center">
           <p className="text-muted">{t("empty")}</p>
-          <Link href="/dashboard/listings/new?kind=apartment" className={buttonClass("primary", "mt-4")}>
+          <Link href="/dashboard/listings/new" className={buttonClass("primary", "mt-4")}>
             <Plus className="size-4" aria-hidden />
-            {t("newApartment")}
+            {t("addListing")}
           </Link>
         </Card>
       ) : (

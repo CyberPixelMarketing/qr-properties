@@ -16,7 +16,7 @@ export async function SiteHeader() {
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
         <Link href="/" aria-label={t("common.appName")}>
-          <BrandLogo className="h-7 w-auto" priority />
+          <BrandLogo className="h-8 w-auto" priority />
         </Link>
         <nav className="flex items-center gap-1 sm:gap-2">
           <Link href="/pricing" className="hidden rounded-xl px-3 py-2 text-[13px] font-semibold text-ink hover:bg-page sm:inline">

@@ -4,10 +4,10 @@ import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, TextareaHTML
 export const cn = clsx;
 
 type Variant = "primary" | "secondary" | "outline" | "ghost" | "danger" | "whatsapp";
-// Alfareej buttons: primary, secondary (primarySoft), outline, whatsapp — 14px radius.
+// FreejHills buttons: primary, secondary (primarySoft), outline, whatsapp — 14px radius.
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-white shadow-[0_4px_10px_rgb(41_125_191/0.25)] hover:bg-brand-dark",
-  secondary: "bg-sky-soft text-brand hover:bg-[#dcebf8]",
+  primary: "bg-brand text-white shadow-[0_4px_10px_rgb(107_36_50/0.25)] hover:bg-brand-dark",
+  secondary: "bg-sky-soft text-brand hover:bg-[#eedadf]",
   outline: "border border-brand bg-white text-brand hover:bg-sky-soft",
   ghost: "bg-transparent text-ink hover:bg-sky-soft",
   danger: "bg-red-50 text-red-700 hover:bg-red-100",
@@ -90,7 +90,7 @@ export function Alert({ tone = "error", children }: { tone?: "error" | "success"
   );
 }
 
-/** Alfareej "Segmented" control: white track, active segment in primarySoft. */
+/** "Segmented" control: white track, active segment in primarySoft. */
 export function Segmented<T extends string>({
   value,
   options,

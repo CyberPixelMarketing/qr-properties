@@ -6,7 +6,7 @@ import { Bath, BedDouble, ChevronDown, MapPin, Maximize2, Navigation } from "@/c
 import { Link } from "@/i18n/navigation";
 import { formatAed } from "@/lib/listing-urls";
 import { cn } from "@/components/ui";
-import { ContactButtons } from "./contact-buttons";
+import { ContactButtons, RequestPrice } from "./contact-buttons";
 import { ImageSlider } from "./image-slider";
 import type { Advertiser, PublicItem } from "./types";
 
@@ -51,12 +51,25 @@ function Specs({ item, className }: { item: PublicItem; className?: string }) {
   );
 }
 
-function Price({ item, size = "lg" }: { item: PublicItem; size?: "lg" | "sm" }) {
+function Price({
+  item,
+  size = "lg",
+  advertiser,
+  url,
+}: {
+  item: PublicItem;
+  size?: "lg" | "sm";
+  advertiser?: Advertiser;
+  url?: string;
+}) {
   const t = useTranslations("public");
   const locale = useLocale();
-  if (item.price_aed == null) return null;
+  if (item.price_aed == null) {
+    if (!advertiser) return null;
+    return <RequestPrice advertiser={advertiser} title={item.title} url={url ?? ""} size={size} />;
+  }
   return (
-    <p className={cn("font-bold text-ink", size === "lg" ? "text-xl leading-8" : "text-[15px] leading-6")}>
+    <p className={cn("font-bold text-ink", size === "lg" ? "text-xl leading-8" : "whitespace-nowrap text-[15px] leading-6")}>
       {formatAed(item.price_aed, locale)}
       {item.purpose === "rent" && <span> {t("perYear")}</span>}
     </p>
@@ -93,6 +106,7 @@ export function ListingCard({
   distance,
   nearest,
   priority,
+  siteUrl = "",
 }: {
   item: PublicItem;
   advertiser: Advertiser;
@@ -121,7 +135,7 @@ export function ListingCard({
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-3.5">
-        <Price item={item} />
+        <Price item={item} advertiser={advertiser} url={`${siteUrl}${href}`} />
         <Link href={href} className="line-clamp-2 text-[15px] font-medium leading-[26px] text-text hover:text-brand">
           {item.title}
         </Link>
@@ -149,15 +163,19 @@ function UnitRow({ unit, advertiser, siteUrl }: { unit: PublicItem; advertiser: 
           </Link>
           <Specs item={unit} />
         </div>
-        <Price item={unit} size="sm" />
+        {unit.price_aed != null && <Price item={unit} size="sm" />}
       </div>
-      <ContactButtons
-        advertiser={advertiser}
-        showEmail={false}
-        variant="bar"
-        className="[&>a]:min-h-9 [&>a]:py-1.5"
-        waText={t("waMessage", { title: unit.title, url: `${siteUrl}${href}` })}
-      />
+      {unit.price_aed == null ? (
+        <RequestPrice advertiser={advertiser} title={unit.title} url={`${siteUrl}${href}`} size="sm" />
+      ) : (
+        <ContactButtons
+          advertiser={advertiser}
+          showEmail={false}
+          variant="bar"
+          className="[&>a]:min-h-9 [&>a]:py-1.5"
+          waText={t("waMessage", { title: unit.title, url: `${siteUrl}${href}` })}
+        />
+      )}
     </li>
   );
 }
@@ -217,9 +235,21 @@ export function BuildingCard({
           </div>
         </div>
         <div className="flex flex-col gap-1.5 p-3.5">
-          <Link href={href} className="text-xl font-bold leading-8 text-ink hover:text-brand">
-            {building.title}
-          </Link>
+          {units.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls={panelId}
+              className="text-start text-xl font-bold leading-8 text-ink hover:text-brand"
+            >
+              {building.title}
+            </button>
+          ) : (
+            <Link href={href} className="text-xl font-bold leading-8 text-ink hover:text-brand">
+              {building.title}
+            </Link>
+          )}
           {building.address_text && (
             <p className="flex items-center gap-1 text-[13px] leading-[22px] text-muted">
               <MapPin className="size-3.5 shrink-0" aria-hidden />
@@ -233,7 +263,7 @@ export function BuildingCard({
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls={panelId}
-              className="mt-auto inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[14px] bg-sky-soft px-4 text-[13px] font-semibold text-brand hover:bg-[#dcebf8]"
+              className="mt-auto inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[14px] bg-sky-soft px-4 text-[13px] font-semibold text-brand hover:bg-[#eedadf]"
             >
               {open ? t("hideUnits") : t("showUnits")}
               <ChevronDown className={cn("size-4 transition", open && "rotate-180")} aria-hidden />

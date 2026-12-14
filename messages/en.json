@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Alfareej",
+    "appName": "FreejHills",
     "save": "Save",
     "saving": "Saving…",
     "saved": "Saved",
@@ -37,7 +37,12 @@
     "f2Title": "Nearest first",
     "f2Body": "Visitors see the property right next to them at the top, with the distance.",
     "f3Title": "Import from a link",
-    "f3Body": "Paste your listing link from any site and we prepare the draft for you."
+    "f3Body": "Paste your listing link from any site and we prepare the draft for you.",
+    "prev": "Previous",
+    "next": "Next",
+    "slide": "Slide {n} of {total}",
+    "haveAccount": "Already have an account?",
+    "login": "Log in"
   },
   "auth": {
     "loginTitle": "Log in",
@@ -205,7 +210,17 @@
       "sellable_required": "Purpose and price are required before publishing",
       "generic": "Couldn't save, please try again",
       "number": "Enter a valid number"
-    }
+    },
+    "addListing": "Add listing",
+    "chooseType": "What would you like to add?",
+    "chooseApartment": "New apartment",
+    "chooseApartmentBody": "A standalone apartment with its own location, photos and price.",
+    "chooseBuilding": "Building / tower",
+    "chooseBuildingBody": "Add the building and its location, then add the apartments inside it.",
+    "chooseUnit": "Apartment in an existing building",
+    "chooseUnitBody": "Add an apartment to a building you already listed — it takes the building's location.",
+    "pickBuilding": "Choose the building",
+    "noBuildingsYet": "You haven't added a building yet. Add the building first, then the apartments inside it."
   },
   "public": {
     "locTitle": "See the nearest properties first",
@@ -287,7 +302,12 @@
     "bedsN": "{n, plural, one {# bed} other {# beds}}",
     "bathsN": "{n, plural, one {# bath} other {# baths}}",
     "sqft": "{n} sqft",
-    "back": "Back"
+    "back": "Back",
+    "moreInfo": "Advertiser info",
+    "requestPrice": "Ask for price",
+    "waPriceMessage": "Hello, could you tell me the price of this property: {title}\n{url}",
+    "locShort": "Allow location to see the nearest properties first.",
+    "locAllowShort": "Nearest to me"
   },
   "qr": {
     "title": "Your QR code",

@@ -7,26 +7,27 @@
 @import "@fontsource/noto-sans-arabic/latin-600.css";
 @import "@fontsource/noto-sans-arabic/latin-700.css";
 
-/* Alfareej design tokens (Figma: Alfareej — App Design v1 / Design System) */
+/* FreejHills design tokens — derived from the FreejHills logo (burgundy + charcoal on warm off-white).
+   Layout, radii and type scale still follow the Figma app design. */
 @theme {
-  --color-brand: #2a7cbf; /* color/primary */
-  --color-brand-dark: #22679f;
-  --color-navy: #0e1c2b; /* color/ink */
-  --color-ink: #0e1c2b;
-  --color-sky-soft: #eaf3fb; /* color/primarySoft */
-  --color-page: #f5f7fa; /* color/bg */
-  --color-text: #26323f; /* color/text */
-  --color-muted: #6b7785; /* color/muted */
-  --color-subtle: #9aa5b1; /* color/subtle */
-  --color-line: #e3e8ee; /* color/border */
-  --color-divider: #eef1f5; /* color/divider */
-  --color-success: #1e9e6a;
-  --color-success-soft: #e5f6ee;
-  --color-accent: #2a7cbf;
+  --color-brand: #6b2432; /* logo burgundy — primary */
+  --color-brand-dark: #561b28;
+  --color-navy: #1c2021; /* logo charcoal — ink */
+  --color-ink: #1c2021;
+  --color-sky-soft: #f5e9ec; /* primarySoft (burgundy tint) */
+  --color-page: #f4f3ee; /* logo background */
+  --color-text: #2c2f30;
+  --color-muted: #66645e;
+  --color-subtle: #9d9a92;
+  --color-line: #e4e1d8;
+  --color-divider: #eeece6;
+  --color-success: #1e8a5e;
+  --color-success-soft: #e3f3ea;
+  --color-accent: #6b2432;
   --color-whatsapp: #1faf54;
   --font-sans: "Noto Sans Arabic", system-ui, sans-serif;
   --radius-card: 1rem; /* 16px */
-  --shadow-card: 0 4px 14px 0 rgb(14 28 43 / 0.08);
+  --shadow-card: 0 4px 14px 0 rgb(28 32 33 / 0.08);
 }
 
 html {

@@ -33,7 +33,7 @@ export default async function DashboardLayout({
         <header className="sticky top-0 z-30 bg-white/95 backdrop-blur">
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4">
             <Link href="/dashboard" aria-label={t("common.appName")}>
-              <BrandLogo className="h-6 w-auto" priority />
+              <BrandLogo className="h-7 w-auto" priority />
             </Link>
             <div className="flex items-center gap-0.5">
               {/* Secondary pages reachable on mobile (the tab bar holds the main five) */}
